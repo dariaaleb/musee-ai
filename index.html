@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSEÉ — AI Fashion Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0D0B08;
+  --charcoal: #1C1916;
+  --deep: #2A2420;
+  --warm-mid: #7A6B5A;
+  --warm-light: #B8A898;
+  --cream: #F4EEE4;
+  --paper: #FAF6EF;
+  --vellum: #EDE5D8;
+  --gold: #B89A6A;
+  --gold-pale: #D4B87A;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background-color: var(--paper);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+header {
+  border-bottom: 1px solid rgba(122, 107, 90, 0.15);
+  padding: 1.5rem 2rem;
+  background-color: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background-color: rgba(250, 246, 239, 0.9);
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.brand-subtitle {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--warm-mid);
+  margin-top: 0.3rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--charcoal);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.main-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  min-height: calc(100vh - 90px);
+}
+
+@media(max-width: 1024px) {
+  .main-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.studio-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.section-intro {
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  color: var(--warm-mid);
+  line-height: 1.6;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.control-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--deep);
+  font-weight: 500;
+}
+
+.mode-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--cream);
+  padding: 0.3rem;
+  border-radius: 4px;
+  border: 1px solid rgba(122, 107, 90, 0.1);
+}
+
+.mode-btn {
+  background: none;
+  border: none;
+  padding: 0.8rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--warm-mid);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.mode-btn.active {
+  background-color: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(13, 11, 8, 0.04);
+  font-weight: 500;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.text-area-input {
+  width: 100%;
+  min-height: 120px;
+  background-color: var(--paper);
+  border: 1px solid rgba(122, 107, 90, 0.25);
+  border-radius: 4px;
+  padding: 1.2rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 1rem;
+  color: var(--ink);
+  resize: vertical;
+  line-height: 1.5;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.text-area-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 154, 106, 0.1);
+}
+
+.upload-zone {
+  border: 1px dashed rgba(122, 107, 90, 0.4);
+  background-color: rgba(244, 238, 228, 0.4);
+  border-radius: 4px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.upload-zone:hover {
+  background-color: var(--cream);
+  border-color: var(--gold);
+}
+
+.upload-zone i {
+  font-size: 2rem;
+  color: var(--warm-mid);
+}
+
+.upload-zone p {
+  font-size: 0.9rem;
+  color: var(--deep);
+}
+
+.upload-zone span {
+  font-size: 0.75rem;
+  color: var(--warm-mid);
+}
+
+.image-preview-container {
+  position: relative;
+  width: 100%;
+  max-height: 200px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(122, 107, 90, 0.2);
+}
+
+.image-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-img-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(13, 11, 8, 0.8);
+  color: var(--paper);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.remove-img-btn:hover {
+  background-color: var(--ink);
+}
+
+.style-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.style-chip {
+  background-color: transparent;
+  border: 1px solid rgba(122, 107, 90, 0.25);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--deep);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.style-chip:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.style-chip.sel {
+  background-color: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--paper);
+}
+
+.selectors-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: var(--paper);
+  border: 1px solid rgba(122, 107, 90, 0.25);
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%237A6B5A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.1rem;
+}
+
+select:focus {
+  border-color: var(--gold);
+}
+
+.action-btn {
+  background-color: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 1.2rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  box-shadow: 0 4px 16px rgba(13, 11, 8, 0.08);
+}
+
+.action-btn:hover {
+  background-color: var(--gold);
+  box-shadow: 0 6px 20px rgba(184, 154, 106, 0.2);
+}
+
+.action-btn:disabled {
+  background-color: var(--warm-light);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.display-panel {
+  position: relative;
+  background-color: var(--vellum);
+  border-radius: 6px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 650px;
+  border: 1px solid rgba(122, 107, 90, 0.1);
+  box-shadow: inset 0 0 40px rgba(122, 107, 90, 0.05);
+}
+
+.empty-state {
+  text-align: center;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  transition: opacity 0.4s ease;
+}
+
+.empty-state-svg {
+  width: 80px;
+  height: 80px;
+  stroke: var(--warm-mid);
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  color: var(--deep);
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  color: var(--warm-mid);
+  line-height: 1.5;
+}
+
+.result-container {
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.result-container.visible {
+  display: flex;
+}
+
+.sketch-frame {
+  width: 100%;
+  aspect-ratio: 2/3;
+  max-height: 520px;
+  background-color: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 10px 35px rgba(13, 11, 8, 0.06), 0 1px 3px rgba(13, 11, 8, 0.02);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(122, 107, 90, 0.08);
+}
+
+.sketch-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sketch-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sketch-viewport svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(250, 246, 239, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 10;
+  transition: opacity 0.4s ease;
+}
+
+.loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spinner-luxury {
+  width: 45px;
+  height: 45px;
+  border: 2px solid rgba(13, 11, 8, 0.05);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--deep);
+  letter-spacing: 0.05em;
+}
+
+.meta-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.meta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(122, 107, 90, 0.15);
+  padding-bottom: 0.8rem;
+}
+
+.meta-title h2 {
+  font-size: 1.8rem;
+  color: var(--ink);
+}
+
+.meta-subtitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+.canvas-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.icon-btn {
+  background-color: var(--paper);
+  border: 1px solid rgba(122, 107, 90, 0.2);
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--deep);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 1.1rem;
+}
+
+.icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: var(--paper);
+}
+
+.meta-body {
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.detail-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: rgba(122, 107, 90, 0.08);
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+  color: var(--deep);
+}
+
+.gallery-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 2rem 5rem;
+  border-top: 1px solid rgba(122, 107, 90, 0.15);
+}
+
+.gallery-heading {
+  font-size: 1.8rem;
+  color: var(--ink);
+  margin-bottom: 2rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.gallery-item {
+  background-color: var(--paper);
+  border: 1px solid rgba(122, 107, 90, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(13, 11, 8, 0.05);
+}
+
+.gallery-thumb {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background-color: var(--cream);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(122, 107, 90, 0.08);
+}
+
+.gallery-thumb svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery-item-meta {
+  padding: 1rem;
+}
+
+.gallery-item-style {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.gallery-item-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.error-container {
+  display: none;
+  background-color: rgba(214, 40, 40, 0.06);
+  border: 1px solid rgba(214, 40, 40, 0.2);
+  border-radius: 4px;
+  padding: 1rem;
+  color: #D62828;
+  font-size: 0.85rem;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.error-container.visible {
+  display: flex;
+}
+
+.error-container i {
+  font-size: 1.1rem;
+  margin-top: 0.1rem;
+}
+
+.fade-in {
+  animation: svgFadeIn 1s ease forwards;
+}
+
+@keyframes svgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo-area">
+      <div class="brand-title">Musée</div>
+      <div class="brand-subtitle">Atelier Intelligence</div>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="nav-link" onclick="location.reload(); return false;">Studio</a>
+      <a href="#gallery-section" class="nav-link">Archive</a>
+    </div>
+  </div>
+</header>
+
+<div class="main-container">
+  
+  <div class="studio-panel">
+    <div class="section-intro">
+      <h1 class="section-title">Design Studio</h1>
+      <p class="section-desc">Translate your creative visions into high-end fashion illustrations using tailored generative parameters.</p>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Creation Mode</label>
+      <div class="mode-selector">
+        <button class="mode-btn active" id="mode-prompt-btn" onclick="setMode('prompt')">
+          <i class="ti ti-text-recognition"></i> Text Concept
+        </button>
+        <button class="mode-btn" id="mode-sketch-btn" onclick="setMode('sketch')">
+          <i class="ti ti-photo"></i> Image Input
+        </button>
+      </div>
+    </div>
+
+    <div class="control-group" id="input-prompt-group">
+      <label class="control-label">Design Concept Prompt</label>
+      <div class="input-wrapper">
+        <textarea id="prompt-input" class="text-area-input" placeholder="Describe the gown material, flows, draping, elements (e.g., A heavy velvet midnight blue evening gown with dramatic sculptural shoulder folds, minimalist structure)..."></textarea>
+      </div>
+    </div>
+
+    <div class="control-group" id="input-sketch-group" style="display:none;">
+      <label class="control-label">Base Layout Reference</label>
+      <div id="upload-box" class="upload-zone" onclick="document.getElementById('file-input').click()">
+        <i class="ti ti-cloud-upload"></i>
+        <p>Click or Drop pattern scan / layout drawing</p>
+        <span>Supports JPG, PNG (Max 4MB)</span>
+      </div>
+      <input type="file" id="file-input" style="display:none;" accept="image/*" onchange="handleFile(this.files)">
+      <div id="preview-box" class="image-preview-container" style="display:none;">
+        <img id="img-preview" class="image-preview" src="" alt="Source preview">
+        <button class="remove-img-btn" onclick="clearUploadedImage()"><i class="ti ti-x"></i></button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Design Mood / Aesthetic Stylization</label>
+      <div class="style-chips-grid">
+        <button class="style-chip sel" onclick="toggleChip(this)">Avant-garde</button>
+        <button class="style-chip" onclick="toggleChip(this)">Minimalist</button>
+        <button class="style-chip" onclick="toggleChip(this)">Couture</button>
+        <button class="style-chip" onclick="toggleChip(this)">Prêt-à-Porter</button>
+        <button class="style-chip" onclick="toggleChip(this)">Editorial Sketch</button>
+        <button class="style-chip" onclick="toggleChip(this)">Romanticism</button>
+      </div>
+    </div>
+
+    <div class="selectors-row">
+      <div class="control-group">
+        <label class="control-label">Silhouette Structure</label>
+        <select id="silhouette">
+          <option value="Ballgown">Ballgown / Voluminous</option>
+          <option value="A-Line">Classic A-Line</option>
+          <option value="Mermaid">Mermaid / Column</option>
+          <option value="Asymmetrical">Asymmetrical Shape</option>
+          <option value="Deconstructed">Deconstructed / Fluid</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label class="control-label">Rendering Technique</label>
+        <select id="render-style">
+          <option value="Fine Ink Line">Fine Ink & Line Work</option>
+          <option value="Charcoal Shadow">Charcoal & High Contrast</option>
+          <option value="Gold Accent Leaf">Ink with Gold Accent Wash</option>
+          <option value="Watercolor Silhouette">Minimalist Wash / Silhouette</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="generate-btn" class="action-btn" onclick="generateSketch()">
+      <i class="ti ti-sparkles"></i> Bring this to life
+    </button>
+
+    <div id="error-msg" class="error-container">
+      <i class="ti ti-alert-circle"></i>
+      <div id="error-text">An error occurred during generation.</div>
+    </div>
+  </div>
+
+  <div class="display-panel">
+    <div id="empty-view" class="empty-state">
+      <svg class="empty-state-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 21a8 8 0 0 1 13.292-6M10 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
+        <path d="M19 16v6M16 19h6"/>
+      </svg>
+      <h3>Atelier Canvas Empty</h3>
+      <p>Configure your prompt concepts or upload a template file on the left panel to synthesize an illustration.</p>
+    </div>
+
+    <div id="result-area" class="result-container">
+      <div class="sketch-frame">
+        <div id="loading-overlay" class="loading-overlay hidden">
+          <div class="spinner-luxury"></div>
+          <div class="loading-text">Weaving canvas paths…</div>
+        </div>
+        <div id="sketch-output" class="sketch-viewport"></div>
+      </div>
+
+      <div class="meta-panel">
+        <div class="meta-header">
+          <div class="meta-title">
+            <h2 id="result-title">Design Output</h2>
+            <div id="result-subtitle" class="meta-subtitle">Synthesized Illustration</div>
+          </div>
+          <div class="canvas-actions">
+            <button class="icon-btn" title="Download SVG Illustration" onclick="downloadSVG()"><i class="ti ti-download"></i></button>
+            <button class="icon-btn" title="Refine Prompts" onclick="refineSketch()"><i class="ti ti-edit"></i></button>
+          </div>
+        </div>
+        <div class="meta-body">
+          <p id="desc-text" style="color: var(--charcoal); margin-bottom: 1rem;">Illustration attributes loaded.</p>
+          <div style="display: flex; gap: 2rem; font-size: 0.8rem; color: var(--warm-mid); margin-bottom: 0.5rem;">
+            <div>NAME: <span id="meta-name" style="color: var(--ink); font-weight:500;">—</span></div>
+            <div>STYLE: <span id="meta-style" style="color: var(--ink); font-weight:500;">—</span></div>
+          </div>
+          <div id="detail-tags" class="detail-tags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section id="gallery-section" class="gallery-section">
+  <h2 class="gallery-heading">Atelier Archive Collection</h2>
+  <div id="gallery-grid" class="gallery-grid"></div>
+</section>
+
+<script>
+// ==========================================
+// BACKEND MODE
+// This frontend does NOT store your Hugging Face token.
+// It sends the final prompt to your local backend at /generate.
+// Start the project with: node server.js
+// Then open: http://localhost:3000
+// ==========================================
+
+let currentMode = 'prompt';
+let uploadedImage = null;
+let latestImageBlob = null;
+
+const gallerySVGs = {
+  ex1: `<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg"><path d="M200,90 C185,130 170,180 150,230 L250,230 C230,180 215,130 200,90 Z" fill="#EDE5D8" stroke="#1C1916" stroke-width="1.2"/><path d="M150,230 C120,330 90,440 60,540 C150,560 250,560 340,540 C310,440 280,330 250,230 Z" fill="none" stroke="#1C1916" stroke-width="1.6"/><path d="M160,260 Q200,280 240,260 M140,320 Q200,340 260,320 M120,380 Q200,410 280,380" fill="none" stroke="#B89A6A" stroke-width="0.9"/></svg>`,
+  ex2: `<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg"><line x1="200" y1="60" x2="200" y2="540" stroke="#7A6B5A" stroke-width="0.6" stroke-dasharray="3,3"/><path d="M175,140 L225,140 L210,350 L190,350 Z" fill="#F4EEE4" stroke="#1C1916" stroke-width="1"/><path d="M190,350 L145,530 L255,530 L210,350 Z" fill="none" stroke="#1C1916" stroke-width="1.4"/><circle cx="200" cy="90" r="14" fill="none" stroke="#1C1916" stroke-width="0.9"/></svg>`
+};
+
+const galleryItems = [
+  { name: "Sculptural Velvet Concept", style: "Avant-garde", prompt: "A structural evening dress with exaggerated geometric shoulders built from silk layers.", svgKey: "ex1" },
+  { name: "Asymmetric Silk Column", style: "Minimalist", prompt: "A pure minimal silk long column silhouette utilizing delicate lines and clean drape folds.", svgKey: "ex2" }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  populateGallery();
+
+  // Your current Hugging Face setup is text-to-sketch.
+  // Image upload remains in the interface, but the simple demo generation uses the text prompt.
+  const box = document.getElementById('upload-box');
+  box.addEventListener('dragover', (e) => { e.preventDefault(); box.style.borderColor = 'var(--gold)'; });
+  box.addEventListener('dragleave', () => { box.style.borderColor = 'rgba(122, 107, 90, 0.4)'; });
+  box.addEventListener('drop', (e) => {
+    e.preventDefault();
+    box.style.borderColor = 'rgba(122, 107, 90, 0.4)';
+    if(e.dataTransfer.files.length) handleFile(e.dataTransfer.files);
+  });
+
+  // Rename download tooltip because Hugging Face returns an image, not SVG.
+  const downloadBtn = document.querySelector('.canvas-actions .icon-btn');
+  if (downloadBtn) {
+    downloadBtn.title = "Download Generated Sketch";
+    downloadBtn.setAttribute("onclick", "downloadImage()");
+  }
+});
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('mode-prompt-btn').classList.toggle('active', mode === 'prompt');
+  document.getElementById('mode-sketch-btn').classList.toggle('active', mode === 'sketch');
+
+  // For this simple Hugging Face demo, keep the prompt visible in both modes.
+  // The uploaded image can be used as a visual reference by the user while writing the prompt.
+  document.getElementById('input-prompt-group').style.display = 'flex';
+  document.getElementById('input-sketch-group').style.display = mode === 'sketch' ? 'flex' : 'none';
+}
+
+function toggleChip(btn) {
+  btn.classList.toggle('sel');
+}
+
+function handleFile(files) {
+  if(!files.length) return;
+  const file = files[0];
+  if(!file.type.startsWith('image/')) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    uploadedImage = e.target.result;
+    document.getElementById('img-preview').src = uploadedImage;
+    document.getElementById('upload-box').style.display = 'none';
+    document.getElementById('preview-box').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearUploadedImage() {
+  uploadedImage = null;
+  document.getElementById('file-input').value = '';
+  document.getElementById('upload-box').style.display = 'flex';
+  document.getElementById('preview-box').style.display = 'none';
+}
+
+function buildSketchPrompt(prompt, selectedChips, silhouette, renderStyle) {
+  return `
+black and white fashion design sketch of ${prompt},
+${silhouette} silhouette,
+${selectedChips || 'editorial couture'} mood,
+${renderStyle} rendering,
+technical fashion illustration,
+clean pencil line art,
+thin elegant ink outlines,
+front view full body outfit drawing,
+white paper background,
+atelier concept sketch,
+high fashion croquis,
+minimal shading,
+no realistic photography,
+no color except very subtle beige paper tone
+`;
+}
+
+async function generateSketch() {
+  const prompt = document.getElementById('prompt-input').value.trim();
+  const selectedChips = [...document.querySelectorAll('.style-chip.sel')].map(c => c.textContent).join(', ');
+  const silhouette = document.getElementById('silhouette').value;
+  const renderStyle = document.getElementById('render-style').value;
+
+  const errorEl = document.getElementById('error-msg');
+  errorEl.classList.remove('visible');
+
+  if (!prompt) {
+    document.getElementById('prompt-input').focus();
+    errorEl.classList.add('visible');
+    document.getElementById('error-text').textContent = "Please describe the outfit first.";
+    return;
+  }
+
+  const btn = document.getElementById('generate-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<div style="width:20px;height:20px;border:1.5px solid rgba(244,238,228,0.3);border-top-color:var(--gold-pale,#D4B87A);border-radius:50%;animation:spin 1.2s linear infinite;flex-shrink:0"></div>&ensp;Creating your sketch…';
+
+  const resultArea = document.getElementById('result-area');
+  resultArea.classList.add('visible');
+  document.getElementById('empty-view').style.display = 'none';
+
+  const loadingOverlay = document.getElementById('loading-overlay');
+  loadingOverlay.classList.remove('hidden');
+  document.getElementById('sketch-output').innerHTML = '';
+  latestImageBlob = null;
+
+  const finalPrompt = buildSketchPrompt(prompt, selectedChips, silhouette, renderStyle);
+
+  try {
+    const response = await fetch("/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: finalPrompt
+      })
+    });
+
+    if (!response.ok) {
+      let message = "Generation failed.";
+      try {
+        const errorData = await response.json();
+        message = errorData.error || message;
+      } catch (e) {
+        try {
+          message = await response.text();
+        } catch (e2) {}
+      }
+      throw new Error(message);
+    }
+
+    const imageBlob = await response.blob();
+    latestImageBlob = imageBlob;
+    const imageURL = URL.createObjectURL(imageBlob);
+
+    document.getElementById('sketch-output').innerHTML = `
+      <img class="fade-in" src="${imageURL}" alt="Generated AI fashion sketch" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:3px;">
+    `;
+
+    getDescription(prompt, selectedChips, silhouette, renderStyle);
+
+  } catch (err) {
+    console.error(err);
+    errorEl.classList.add('visible');
+    document.getElementById('error-text').textContent = `Generation Error: ${err.message}`;
+  } finally {
+    loadingOverlay.classList.add('hidden');
+
+    const shortName = prompt ? prompt.split(' ').slice(0, 4).join(' ') + '…' : 'MUSEÉ Design';
+    document.getElementById('result-title').textContent = shortName;
+    document.getElementById('meta-name').textContent = shortName;
+    document.getElementById('meta-style').textContent = selectedChips.split(',')[0].trim() || 'Editorial';
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="ti ti-sparkles"></i> Bring this to life';
+  }
+}
+
+function getDescription(prompt, style, silhouette, render) {
+  const description = `A refined ${silhouette.toLowerCase()} fashion concept interpreted as a clean atelier sketch, balancing ${style || 'editorial couture'} aesthetics with ${render.toLowerCase()} detailing. The illustration is intentionally constrained toward line work, white paper space, and technical fashion drawing rather than photographic realism.`;
+
+  document.getElementById('desc-text').textContent = description;
+
+  const tagsEl = document.getElementById('detail-tags');
+  tagsEl.innerHTML = '';
+
+  const tags = [
+    silhouette,
+    render,
+    ...(style ? style.split(',').map(s => s.trim()).filter(Boolean) : ['Editorial Sketch']),
+    'Line Art',
+    'AI Sketch'
+  ];
+
+  tags.slice(0, 6).forEach(t => {
+    const tag = document.createElement('span');
+    tag.className = 'detail-tag';
+    tag.textContent = t;
+    tagsEl.appendChild(tag);
+  });
+}
+
+function downloadImage() {
+  if (!latestImageBlob) return;
+
+  const url = URL.createObjectURL(latestImageBlob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `musee-fashion-sketch-${Date.now()}.png`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+// Kept for compatibility in case the old button still calls downloadSVG.
+function downloadSVG() {
+  downloadImage();
+}
+
+function refineSketch() {
+  alert('Refinement mode: edit your prompt above and regenerate. For better sketch results, add words like: pencil sketch, line art, technical drawing, no photo.');
+}
+
+function populateGallery() {
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = '';
+  galleryItems.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'gallery-item';
+    el.innerHTML = `
+      <div class="gallery-thumb">
+        ${gallerySVGs[item.svgKey]}
+      </div>
+      <div class="gallery-item-meta">
+        <div class="gallery-item-style">${item.style}</div>
+        <div class="gallery-item-name">${item.name}</div>
+      </div>`;
+    el.onclick = () => {
+      document.getElementById('prompt-input').value = item.prompt;
+      setMode('prompt');
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    };
+    grid.appendChild(el);
+  });
+}
+</script>
+
+</body>
+</html>
